@@ -1,5 +1,9 @@
 # Evaluating intent recognition and account boundaries in LiveKit voice agents
 
+**When does a second participant stop receiving audio?** In a [two-participant LiveKit run](https://github.com/umairmoinuddin/livekit-customer-360/actions/runs/52260602319#summary-161613233369), all 20 interruptions still had frames above the signal threshold after the sender cleared its queue. The p95 time to the last such frame was **79.96 ms**. The p95 time to the first frame was 67.96 ms.
+
+[Receiver probe](receiver.py) · [Repeat on an isolated runner](.github/workflows/receiver.yml). Two clients use one local server and clock. Each trial transmits a synthetic pulse, interrupts it and sends silence. These measurements include receiver buffering and codec effects. They exclude a real microphone, remote network, speaker and caller perception. Check the receiver when testing barge-in.
+
 **Can an interruption clear queued speech?** In [20 local trials](audio-probe.json), all 20 LiveKit RTC queues reported zero buffered audio after cancellation. The p95 time to first queued audio was 757 ms including macOS speech synthesis. The p95 queue clear and wait took 0.031 ms. Neither measures when a remote caller hears silence.
 
 [Audio probe](audio_probe.py) · On macOS with the project dependencies run `python audio_probe.py > observed.json`. Each trial routes a fixed synthetic delivery request, renders a complete utterance with the system voice, enqueues 200 ms and interrupts. There is no microphone, speech recognition, remote transport or listener. Validate receiver-side stale frames before a live rollout.
