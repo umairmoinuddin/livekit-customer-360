@@ -46,7 +46,7 @@ Dispatch **customer-360-demo** explicitly to a private single-participant test r
 
 ## Origin
 
-I applied ideas from [Production Voice AI Agents with LiveKit](https://www.oreilly.com/live-events/production-voice-ai-agents-with-livekit/0642572366988/0642572366971/) to a fictional Customer 360 support workflow. This independent, AI-assisted project extends the interruption scenario in [my voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab). It contains no class materials or customer data.
+[Production Voice AI Agents with LiveKit](https://www.oreilly.com/live-events/production-voice-ai-agents-with-livekit/0642572366988/0642572366971/)
 
 ## How a cancellation became a tracking request
 
