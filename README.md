@@ -14,6 +14,14 @@
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py) · [Research capabilities](CAPABILITIES.md)
 
+## My engineering decisions
+
+- **Design** — I designed an interruption test that checks when the listener stops receiving audio after the speaker queue clears.
+- **Implementation** — I implemented a [two-participant LiveKit probe](receiver.py) that measures the last signal above a threshold at the receiver.
+- **AI assistance** — I used AI to draft this explanation of the difference between measured audio and what a caller hears.
+- **What failed** — In all 20 trials, audio still reached the receiver after the queue cleared. The p95 time to the last signal was 79.96 ms.
+- **Before production** — I’d repeat the test on real devices under network jitter and pair receiver traces with listener feedback.
+
 ## Which component can decide what a caller hears?
 
 | Evidence | What to inspect |
