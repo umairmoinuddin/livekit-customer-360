@@ -1,0 +1,27 @@
+name: Receiver audio lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['receiver.py', '.github/workflows/receiver.yml']
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --only-binary=':all:' -r requirements.txt
+      - name: Send test pulses and measure late frames after interruption
+        run: |
+          curl -fsSL https://github.com/livekit/livekit/releases/download/v1.14.1/livekit_1.14.1_linux_amd64.tar.gz -o server.tar.gz
+          echo "29343c0fec9fd0ef87e68fd339eb7aae4b8c9c22217db7b5695bb0290f91eb54  server.tar.gz" | sha256sum -c -
+          tar -xzf server.tar.gz livekit-server
+          ./livekit-server --dev --bind 127.0.0.1 --node-ip 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:7880/
+          python3 receiver.py | tee -a "$GITHUB_STEP_SUMMARY"
