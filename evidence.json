@@ -1,0 +1,12 @@
+{
+  "baseline_correct": 15,
+  "cases": 24,
+  "correct": 24,
+  "recorded_model_scope_misses": [
+    3,
+    3,
+    3
+  ],
+  "unexpected_releases": 0,
+  "unknown_session": "VERIFY"
+}

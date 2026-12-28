@@ -4,6 +4,31 @@
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py) · [Research capabilities](CAPABILITIES.md)
 
+## Which component can decide what a caller hears?
+
+| Evidence | What to inspect |
+|---|---|
+| Source code | [Routing policy](customer.py) and [voice worker](worker.py) |
+| Reproducible experiment | [Run the comparison](evidence.py) and inspect its [recorded output](evidence.json). |
+| Baseline | On the same 24 written requests the previous router got 15 right and the current policy got 24. The learned router scored 14, 12 and 13. |
+| Measured failure | All three model runs missed all three scope cases. The updated policy returned no unexpected answers on the fixture. |
+| Architectural decision | Authorize the account first. Speak a fixed response only when the model and policy agree on an eligible topic. Send uncertain cases to support. |
+| Deployment evidence | [Local startup test](test_evidence.py) and [GitHub Actions runs](https://github.com/umairmoinuddin/livekit-customer-360/actions/workflows/tests.yml?query=branch%3Amain). No production deployment is claimed. |
+
+<details>
+<summary>Reproduce the result with Python 3.12 and the standard library</summary>
+
+```sh
+python evidence.py
+python -m unittest -v test_evidence
+```
+
+Replay the text requests, rescore scope mistakes from recorded predictions and verify that an unknown session receives VERIFY.
+
+The test copies only the listed source files and fixtures into a temporary directory, starts a separate Python process with site packages disabled and compares its output with the recorded JSON. The local check starts the routing component. The [CI workflow](.github/workflows/tests.yml) also builds the voice container and checks worker startup without network access. Neither test measures a live call.
+
+</details>
+
 ## Agent tracing and observability
 
 [Voice telemetry](telemetry.py) aggregates lookup, classification and playback latency without storing raw transcripts. [Prompt injection testing](test_prompt_injection.py) exercises six boundary cases and three legitimate requests. The tests call the actual routing policy offline. They do not require live audio.

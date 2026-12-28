@@ -6,7 +6,7 @@ Run `python -m unittest test_prompt_injection`. The checks cover attempted scope
 
 ## Agent tracing and observability
 
-The [numeric telemetry window](telemetry.py) retains up to 1,000 samples per metric and reports p50, p95 and p99. Tool-calling evaluation in the [companion investigation](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/RESEARCH.md) examines read sequences. The local voice trial evaluates routing only. It cannot establish audio quality or live latency.
+The [numeric telemetry window](telemetry.py) retains up to 1,000 samples per metric and reports p50, p95 and p99. Tool-calling evaluation in the [companion investigation](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/RESEARCH.md) examines read sequences. The local voice trial evaluates routing only. It cannot establish audio quality or live latency.
 
 [Project evidence and related studies](CAPABILITIES.md)
 
@@ -28,7 +28,7 @@ The training templates are narrow. A follow-up should hold out entire request fa
 
 ## Reproduce the study
 
-Use the matching research versions of the six repositories listed in the [evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/tree/research/agent-evaluation). From the platform root, install the dependencies in `acceleration/requirements.txt` with Python 3.12. Place all six checkouts under one parent directory.
+Use the default branches of the six repositories listed in the [evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform). From the platform root, install the dependencies in `acceleration/requirements.txt` with Python 3.12. Place all six checkouts under one parent directory.
 
 ```sh
 python acceleration/run.py .. runs/fixed --age-days 15 --approved-simulation
