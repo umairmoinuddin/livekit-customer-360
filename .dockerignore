@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!customer.py
+!worker.py
+!snapshot.sql
+!Dockerfile

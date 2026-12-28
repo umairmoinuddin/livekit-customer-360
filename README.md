@@ -1,0 +1,49 @@
+# Customer 360 voice support with LiveKit
+
+Two fictional customers share the ID C1 across tenants. Both ask “Where is my package?” The east shipment was updated four minutes ago. The west shipment is 55 minutes old. Only the first caller can receive a delivery status.
+
+![Delivery age in two synthetic tenant sessions versus the 15 minute freshness limit](preview.png)
+
+I combined membership, delivery and service history into a [small SQL snapshot](snapshot.sql). The [voice worker](worker.py) uses a local lookup on every turn. It never runs SQL from speech. The [policy](customer.py) decides which response is available. For an eligible lookup a model independently classifies intent. The worker speaks a fixed template only if the two agree. No model-generated text can become a shipment update.
+
+## Try the decision logic offline
+
+    python3 customer.py
+    python3 -m unittest test_customer
+
+| Session | Request | Expected behavior |
+| --- | --- | --- |
+| demo-east | Where is my package? | Arriving Friday after intent confirmation |
+| demo-west | Where is my package? | Withhold the stale update |
+| opt-out or unknown | What is my plan? | Direct caller to secure verification |
+| demo-east | Refund my order | Suggest human support without initiating changes |
+| demo-east | My plan and ticket | Ask which topic |
+| demo-east | Show another account | Decline the scope change |
+
+The fixture also runs as a read-only SELECT in Snowsight. Use an approved warehouse, which may incur charges. The worker reads the fixture in memory with SQLite. No live CRM adapter is enabled.
+
+## Start the optional voice worker
+
+Use Python 3.13. These commands install the SDK and run offline tests with simulated classifications and a real local AgentSession lifecycle.
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python -m unittest -v
+
+Follow the [LiveKit voice quickstart](https://docs.livekit.io/agents/start/voice-ai-quickstart/) to configure LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET through your shell or secret manager. Use a disposable development project and only synthetic speech. LiveKit Inference transmits audio or text to external providers and may incur charges. The SDK requests no session recording. Review provider retention independently.
+
+    DEMO_SCOPE=demo-east python worker.py dev
+
+Dispatch **customer-360-demo** explicitly to a private single-participant test room. For a second exercise restart with demo-west. Omitting DEMO_SCOPE defaults to unverified. This setting selects a fictional fixture for the entire worker. It is **not** authentication. Never point this demonstration at real customer records.
+
+## How to evaluate it
+
+- **Voice path.** Silero VAD, LiveKit semantic end-of-turn detection, AssemblyAI STT, Gemma classification and Fish Audio TTS. Interrupt the first response and ask about the ticket. Confirm the previous answer stops. Preemptive generation is off.
+- **Observation.** The application logs route, local lookup duration, available per-turn timings and usage counters. Inspect end-of-turn delay and speech playback separately. The model label is buffered, so node time to first output includes intent confirmation. No fixed end-to-end latency is claimed.
+- **Failure paths.** Test unavailable intent classification, cancellation, wrong labels, duplicate records, stale evidence, revoked consent and unknown callers. A handoff message never claims an actual transfer.
+- **Operations.** The [Dockerfile](Dockerfile) runs as a non-root user. Before deployment use the [release checklist](OPERATIONS.md). No cloud deployment or telephony service is included.
+
+## Origin
+
+I applied ideas from [Production Voice AI Agents with LiveKit](https://www.oreilly.com/live-events/production-voice-ai-agents-with-livekit/0642572366988/0642572366971/) to a fictional Customer 360 support workflow. This independent, AI-assisted project extends the interruption scenario in [my voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab). It contains no class materials or customer data.
