@@ -1,5 +1,7 @@
 # Evaluating intent recognition and account boundaries in LiveKit voice agents
 
+[![Audio persisted after the queue cleared. Sender Clear queue, Receiver Signal in 20/20, Last signal · p95 79.96 ms. All 20 interruptions left signal at the receiver. Caller perception is untested.](story.png)](receiver.py)
+
 **When does a second participant stop receiving audio?** In a [two-participant LiveKit run](https://github.com/umairmoinuddin/livekit-customer-360/actions/runs/52260602319#summary-161613233369), all 20 interruptions still had frames above the signal threshold after the sender cleared its queue. The p95 time to the last such frame was **79.96 ms**. The p95 time to the first frame was 67.96 ms.
 
 [Receiver probe](receiver.py) · [Repeat on an isolated runner](.github/workflows/receiver.yml). Two clients use one local server and clock. Each trial transmits a synthetic pulse, interrupts it and sends silence. These measurements include receiver buffering and codec effects. They exclude a real microphone, remote network, speaker and caller perception. Check the receiver when testing barge-in.
