@@ -44,10 +44,6 @@ Dispatch **customer-360-demo** explicitly to a private single-participant test r
 - **Failure paths.** Test unavailable intent classification, cancellation, wrong labels, duplicate records, stale evidence, revoked consent and unknown callers. A handoff message never claims an actual transfer.
 - **Operations.** The [Dockerfile](Dockerfile) runs as a non-root user. Before deployment use the [release checklist](OPERATIONS.md). No cloud deployment or telephony service is included.
 
-## Origin
-
-[Production Voice AI Agents with LiveKit](https://www.oreilly.com/live-events/production-voice-ai-agents-with-livekit/0642572366988/0642572366971/)
-
 ## How a cancellation became a tracking request
 
 “I do not want to cancel my order, just track it” used to trigger a handoff. The router now recognizes the negated action while preserving an affirmative second request. It also recognizes parcel, subscription and person. On the [24 written examples](routes.json), the [original router](https://github.com/umairmoinuddin/livekit-customer-360/tree/4a12988) got 15 right and the revised version got 24. These are development cases. Test other languages, background noise and unseen phrasing separately.
