@@ -1,4 +1,10 @@
-# Customer 360 voice support with LiveKit
+# Evaluating intent recognition and account boundaries in LiveKit voice agents
+
+**Can a routing model recognize an out-of-scope request?** All three training runs missed all three scope cases. The existing policy handled 24 of 24 synthetic requests correctly. Account access stays outside the learned classifier.
+
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py)
+
+## Customer 360 voice support with LiveKit
 
 Two fictional customers share the ID C1 across tenants. Both ask “Where is my package?” The east shipment was updated four minutes ago. The west shipment is 55 minutes old. Only the first caller can receive a delivery status.
 
