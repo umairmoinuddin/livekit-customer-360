@@ -59,3 +59,25 @@ class Worker(unittest.IsolatedAsyncioTestCase):
             milliseconds({"llm_node_ttft": 0.04, "transcript": "private"}),
             {"llm_node_ttft": 40},
         )
+
+    async def test_follow_up_changes_topic_without_reusing_old_answer(self):
+        ctx = llm.ChatContext()
+        agent = Concierge("demo-east")
+        for q, label, expected in [
+            ("Where is my parcel?", "DELIVERY", "Arriving Friday"),
+            ("What is my subscription level?", "PLAN", "Plus"),
+            ("Can I speak to a person?", None, "human representative"),
+        ]:
+            ctx.add_message(role="user", content=q)
+
+            async def fake(agent, turn, tools, settings):
+                self.assertEqual(len(turn.items), 2)
+                self.assertEqual(turn.items[-1].text_content, q)
+                yield label
+
+            with patch.object(Agent.default, "llm_node", fake):
+                msg = "".join([x async for x in agent.llm_node(ctx, [], None)])
+            self.assertIn(expected, msg)
+            if label != "DELIVERY":
+                self.assertNotIn("Friday", msg)
+            ctx.add_message(role="assistant", content=msg)

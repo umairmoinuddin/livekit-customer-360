@@ -14,6 +14,7 @@ from livekit.agents import (
     llm,
 )
 from livekit.plugins import silero
+from telemetry import Window
 from customer import authorized, local_rows, retrieve
 
 server = AgentServer()
@@ -40,6 +41,7 @@ class Concierge(Agent):
         super().__init__(
             instructions="Classify the current fictional support request. Never change accounts or reveal other records."
         )
+        self.window = Window()
         self.profile = authorized(scope, local_rows())
 
     async def llm_node(self, chat_ctx, tools, model_settings):
@@ -54,6 +56,7 @@ class Concierge(Agent):
         )
         start = time.perf_counter()
         route, answer = retrieve(self.profile, question)
+        self.window.add({"lookup_ms": 1000 * (time.perf_counter() - start)})
         log.info("route=%s lookup_ms=%.3f", route, 1000 * (time.perf_counter() - start))
         if route not in {"PLAN", "SUPPORT", "DELIVERY"}:
             yield answer
@@ -66,6 +69,7 @@ class Concierge(Agent):
         )
         ctx.add_message(role="user", content=question)
         label = ""
+        classify_start = time.perf_counter()
         try:
             async with asyncio.timeout(3):
                 async for chunk in Agent.default.llm_node(
@@ -80,7 +84,11 @@ class Concierge(Agent):
         except Exception:
             log.warning("Intent confirmation unavailable")
             label = ""
+        self.window.add(
+            {"classification_ms": 1000 * (time.perf_counter() - classify_start)}
+        )
         if label.strip() != route:
+            self.window.rejections += 1
             yield "I could not confirm that request. Please try the support portal."
             return
         prefix = {
@@ -110,6 +118,7 @@ def make_session():
 @server.rtc_session(agent_name="customer-360-demo")
 async def entry(ctx: JobContext):
     session = make_session()
+    concierge = Concierge(os.getenv("DEMO_SCOPE", "anonymous"))
     stats = {"turns": 0, "interrupted": 0, "usage": []}
 
     @session.on("conversation_item_added")
@@ -118,6 +127,7 @@ async def entry(ctx: JobContext):
         if isinstance(item, llm.ChatMessage):
             stats["turns"] += int(item.role == "user")
             stats["interrupted"] += int(item.interrupted)
+            concierge.window.add(milliseconds(item.metrics or {}))
             log.info("timings_ms=%s", milliseconds(item.metrics or {}))
 
     @session.on("session_usage_updated")
@@ -139,12 +149,12 @@ async def entry(ctx: JobContext):
         ]
 
     async def summary():
-        log.info("session_summary=%s", stats)
+        log.info("session_summary=%s", dict(stats, **concierge.window.report()))
 
     ctx.add_shutdown_callback(summary)
     await session.start(
         room=ctx.room,
-        agent=Concierge(os.getenv("DEMO_SCOPE", "anonymous")),
+        agent=concierge,
         record=False,
     )
     await session.say(

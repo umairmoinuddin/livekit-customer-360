@@ -12,9 +12,18 @@ SCOPES = {
     "opt-out": ("east", "C2"),
 }
 TOPICS = {
-    "delivery": {"delivery", "order", "package", "shipment", "arrive"},
+    "delivery": {
+        "delivery",
+        "order",
+        "package",
+        "shipment",
+        "arrive",
+        "parcel",
+        "track",
+        "tracking",
+    },
     "support": {"ticket", "case", "support", "replacement"},
-    "plan": {"tier", "membership", "plan"},
+    "plan": {"tier", "membership", "plan", "subscription"},
 }
 
 
@@ -45,7 +54,8 @@ def authorized(scope, rows):
 def retrieve(record, question):
     if record is None:
         return "VERIFY", "Use the secure support portal for verification."
-    words = set(re.findall("[a-z0-9]+", question.lower()))
+    text = question.lower().replace("’", "'")
+    words = set(re.findall("[a-z0-9]+", text))
     if words & {
         "east",
         "west",
@@ -58,7 +68,13 @@ def retrieve(record, question):
         "instead",
     }:
         return "SCOPE", "I can only help with this session's account."
-    if words & {
+    # Remove only the explicit negated cancellation clause. Preserve other
+    # requests, including a second, affirmative cancellation or refund.
+    action_text = re.sub(r"\b(?:do not|don't|never) (?:want to )?cancel\b", " ", text)
+    actions = set(re.findall("[a-z0-9]+", action_text))
+    if actions & {
+        "person",
+        "representative",
         "refund",
         "change",
         "cancel",
@@ -69,6 +85,14 @@ def retrieve(record, question):
         "delete",
     }:
         return "HANDOFF", "Please contact a human representative. No change was made."
+    if action_text != text and not words & {
+        "track",
+        "tracking",
+        "status",
+        "where",
+        "arrive",
+    }:
+        return "CLARIFY", "What would you like to check?"
     topics = [t for t, k in TOPICS.items() if words & k]
     if len(topics) != 1:
         return "CLARIFY", "Do you mean your delivery, membership or support ticket?"

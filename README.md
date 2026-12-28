@@ -47,3 +47,11 @@ Dispatch **customer-360-demo** explicitly to a private single-participant test r
 ## Origin
 
 I applied ideas from [Production Voice AI Agents with LiveKit](https://www.oreilly.com/live-events/production-voice-ai-agents-with-livekit/0642572366988/0642572366971/) to a fictional Customer 360 support workflow. This independent, AI-assisted project extends the interruption scenario in [my voice turn lab](https://github.com/umairmoinuddin/voice-turn-lab). It contains no class materials or customer data.
+
+## How a cancellation became a tracking request
+
+“I do not want to cancel my order, just track it” used to trigger a handoff. The router now recognizes the negated action while preserving an affirmative second request. It also recognizes parcel, subscription and person. On the [24 written examples](routes.json), the [original router](https://github.com/umairmoinuddin/livekit-customer-360/tree/4a12988) got 15 right and the revised version got 24. These are development cases. Test other languages, background noise and unseen phrasing separately.
+
+Run `python evaluation.py` for the regression gate and `python load_test.py` to replay 960 local lookups across eight worker threads. The [saved timings](routing-latency.json) measure Python lookup only. In a live session, [the bounded telemetry window](telemetry.py) reports per-stage p50, p95 and p99 in milliseconds for up to 1,000 recent observations per stage. It also counts rejected classifications. No live call latency is claimed. The SDK tests cover follow-up questions and cancellation with scripted model outputs.
+
+[Compare the five project evaluations and remaining gaps](https://github.com/umairmoinuddin/applied-ai-evaluation-platform).

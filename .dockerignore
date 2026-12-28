@@ -4,3 +4,4 @@
 !worker.py
 !snapshot.sql
 !Dockerfile
+!telemetry.py

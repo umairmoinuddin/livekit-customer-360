@@ -4,6 +4,6 @@ RUN useradd --create-home --uid 10001 worker
 WORKDIR /app
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
-COPY worker.py customer.py snapshot.sql ./
+COPY worker.py telemetry.py customer.py snapshot.sql ./
 USER worker
 CMD ["python", "worker.py", "start"]

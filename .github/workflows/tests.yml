@@ -16,3 +16,5 @@ jobs:
         run: |
           docker build -t customer360:ci .
           docker run --rm --network none customer360:ci python worker.py --help
+      - name: Check offline evaluation
+        run: python3 -B evaluation.py
