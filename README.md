@@ -2,7 +2,11 @@
 
 **Can a routing model recognize an out-of-scope request?** All three training runs missed all three scope cases. The existing policy handled 24 of 24 synthetic requests correctly. Account access stays outside the learned classifier.
 
-[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py)
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py) · [Research capabilities](CAPABILITIES.md)
+
+## Agent tracing and observability
+
+[Voice telemetry](telemetry.py) aggregates lookup, classification and playback latency without storing raw transcripts. [Prompt injection testing](test_prompt_injection.py) exercises six boundary cases and three legitimate requests. The tests call the actual routing policy offline. They do not require live audio.
 
 ## Customer 360 voice support with LiveKit
 
