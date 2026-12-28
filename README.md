@@ -1,5 +1,9 @@
 # Evaluating intent recognition and account boundaries in LiveKit voice agents
 
+**Can an interruption clear queued speech?** In [20 local trials](audio-probe.json), all 20 LiveKit RTC queues reported zero buffered audio after cancellation. The p95 time to first queued audio was 757 ms including macOS speech synthesis. The p95 queue clear and wait took 0.031 ms. Neither measures when a remote caller hears silence.
+
+[Audio probe](audio_probe.py) · On macOS with the project dependencies run `python audio_probe.py > observed.json`. Each trial routes a fixed synthetic delivery request, renders a complete utterance with the system voice, enqueues 200 ms and interrupts. There is no microphone, speech recognition, remote transport or listener. Validate receiver-side stale frames before a live rollout.
+
 **Can a routing model recognize an out-of-scope request?** All three training runs missed all three scope cases. The existing policy handled 24 of 24 synthetic requests correctly. Account access stays outside the learned classifier.
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_cases.py) · [Research capabilities](CAPABILITIES.md)

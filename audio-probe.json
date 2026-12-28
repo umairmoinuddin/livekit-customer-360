@@ -1,0 +1,142 @@
+[
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 2692.978,
+    "before_ms": 198.731,
+    "clear_ms": 0.044,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 756.795,
+    "before_ms": 198.881,
+    "clear_ms": 0.031,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 744.151,
+    "before_ms": 198.921,
+    "clear_ms": 0.03,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 737.232,
+    "before_ms": 198.968,
+    "clear_ms": 0.028,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 732.506,
+    "before_ms": 198.897,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 739.501,
+    "before_ms": 198.951,
+    "clear_ms": 0.024,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 738.964,
+    "before_ms": 198.899,
+    "clear_ms": 0.024,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 735.791,
+    "before_ms": 198.927,
+    "clear_ms": 0.024,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 738.608,
+    "before_ms": 198.881,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 742.009,
+    "before_ms": 199.014,
+    "clear_ms": 0.028,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 727.341,
+    "before_ms": 198.963,
+    "clear_ms": 0.023,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 738.047,
+    "before_ms": 198.989,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 743.018,
+    "before_ms": 198.839,
+    "clear_ms": 0.022,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 739.608,
+    "before_ms": 199.019,
+    "clear_ms": 0.023,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 738.127,
+    "before_ms": 198.922,
+    "clear_ms": 0.031,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 737.322,
+    "before_ms": 198.993,
+    "clear_ms": 0.024,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 737.164,
+    "before_ms": 198.697,
+    "clear_ms": 0.024,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 742.008,
+    "before_ms": 198.968,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 735.18,
+    "before_ms": 198.863,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  },
+  {
+    "intent": "DELIVERY",
+    "first_queued_ms": 739.11,
+    "before_ms": 198.97,
+    "clear_ms": 0.025,
+    "after_ms": 0.0
+  }
+]
